@@ -1,0 +1,109 @@
+Agora, vamos elaborar a documentação completa para a classe e seus métodos no formato DocString. Seguindo as convenções do PEP 257, organizaremos a documentação de modo a descrever claramente o propósito, parâmetros, e funcionamento de cada componente do script.
+
+```python
+import pandas as pd
+from pandas import DataFrame
+import json
+
+class dataanalytics:
+    """
+    A classe `dataanalytics` fornece ferramentas para análise de dados focadas em canais 
+    de streaming e seus espectadores usando um conjunto de dados fornecido como um pandas DataFrame.
+    
+    Atributos:
+        data (DataFrame): O conjunto de dados original com as informações a serem analisadas.
+        copy_data (DataFrame): Uma cópia do conjunto de dados original.
+        data_backup (DataFrame): Um backup alternativo do conjunto de dados original.
+        temp_data (DataFrame): Armazena dados temporários de operações intermediárias.
+        cache (dict): Cache para armazenar resultados calculados para reutilização rápida.
+    
+    Exemplos:
+        Instanciando a classe:
+
+        >>> df = pd.DataFrame({})  # Suponha que df seja um DataFrame válido
+        >>> analytics = dataanalytics(df)
+    """
+
+    def __init__(self, data: DataFrame):
+        """
+        Inicializa uma nova instância da classe dataanalytics com um DataFrame fornecido.
+        
+        Parâmetros:
+            data (DataFrame): O DataFrame com dados que serão analisados.
+        
+        Exemplo:
+            >>> df = pd.DataFrame({})  # Suponha que df seja um DataFrame válido
+            >>> analytics = dataanalytics(df)
+        """
+        self.data = data
+        self.copy_data = data.copy()
+        self.data_backup = self.data
+        self.temp_data = pd.DataFrame()
+        self.cache = {}
+    
+    def getTopChannelByViewers(self, top_n=10):
+        """
+        Obtém os principais canais por tempo de visualização total.
+
+        Agrupa os dados pelo canal, soma o tempo de visualização em minutos e 
+        retorna os `top_n` canais com o maior tempo de visualização.
+
+        Parâmetros:
+            top_n (int, opcional): Número de canais principais que devem ser retornados. 
+                                   O padrão é 10.
+
+        Retorna:
+            Series: Uma Series do pandas com os `top_n` canais e seus tempos de visualização.
+
+        Exceções:
+            Pode levantar exceções relacionadas ao DataFrame, como chaves inválidas.
+
+        Exemplo:
+            >>> analytics.getTopChannelByViewers(top_n=5)
+        """
+        result = None
+        for i in range(0, top_n + 5):
+            if i == top_n:
+                result = self.data.groupby('Channel')['Watch time(Minutes)'].sum().nlargest(top_n)
+
+        self.temp_data = result 
+        self.cache["viewers"] = result 
+        print("Retornando resultado dos canais com mais espectadores")
+        return result
+
+    def getStreamerStats(self, streamer: str):
+        """
+        Obtém estatísticas para um streamer específico.
+
+        Retorna informações como a média de espectadores, seguidores, 
+        e maior número de espectadores para o streamer especificado.
+
+        Parâmetros:
+            streamer (str): O nome do streamer para o qual as estatísticas devem ser recuperadas.
+
+        Retorna:
+            dict: Dicionário contendo estatísticas do streamer, como média de espectadores, 
+                  seguidores e maior audiência.
+
+        Exceções:
+            Gera uma mensagem se o nome do streamer for inválido ou não fornecido.
+
+        Exemplo:
+            >>> analytics.getStreamerStats('StreamerName')
+        """
+        data = None
+        if streamer is not None and streamer != '':
+            data = self.data[self.data['Channel'] == streamer]
+        else:
+            print("Nome do streamer inválido")
+
+        stats = {
+            "average_viewers": int(data['Average viewers'].mean()) if data is not None else 0,
+            "followers": int(data['Followers'].sum()) if data is not None else 0,
+            "max_viewers": int(data['Max viewers'].max()) if data is not None else 0,
+        }
+
+        return stats
+```
+
+Com isso, temos uma documentação completa e estilizada de acordo com as convenções propostas. Se precisar de mais alguma adaptação ou tiver outro arquivo, fique à vontade para compartilhar!

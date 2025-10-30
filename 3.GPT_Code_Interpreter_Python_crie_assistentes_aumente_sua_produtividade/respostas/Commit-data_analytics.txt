@@ -1,0 +1,28 @@
+O script enviado parece ser idêntico ao código que você providenciou na descrição da tarefa para a classe `dataanalytics`. Considerando isso, vamos detalhar o que cada método dessa classe faz:
+
+1. **`__init__`**: Inicializa a classe `dataanalytics`, recebendo um DataFrame do Pandas que contém dados de canais de streaming. Cria cópias do DataFrame para backup e operações temporárias, além de um cache vazio para resultados calculados.
+
+2. **`getTopChannelByViewers`**: Esse método calcula e retorna uma lista dos principais canais ordenados por tempo total assistido (em minutos). Armazena os resultados temporariamente e também os coloca no cache para uso futuro.
+
+3. **`getStreamerStats`**: Gera estatísticas sobre um streamer específico, retornando-as em formato JSON. As estatísticas incluem visualizações médias, tempo total assistido, e tempo total de transmissão.
+
+4. **`getTopChannelByStreamTime`**: Retorna uma lista dos canais com mais tempo de transmissão, removendo previamente quaisquer valores ausentes na cópia dos dados.
+
+5. **`getAverageViewersByChannel`**: Calcula a média de espectadores por canal, para os principais canais. Cada média calculada é impressa, junto com uma mensagem de conclusão.
+
+Com base na análise, vou agora gerar uma mensagem de commit para esse script. 
+
+### Sugestão de Commit
+
+**Mensagem de Commit:**
+```
+:sparkles: Nova Classe para Análise de Dados de Streaming
+
+**Descrição:**
+Implementação da classe `dataanalytics` para análise de dados de canais de streaming. A classe permite calcular métricas como:
+- Principais canais por tempo assistido (`getTopChannelByViewers`).
+- Estatísticas detalhadas de um streamer (`getStreamerStats`).
+- Canais com mais tempo de transmissão (`getTopChannelByStreamTime`).
+- Média de espectadores por canal (`getAverageViewersByChannel`).
+
+```

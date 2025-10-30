@@ -1,0 +1,3 @@
+O script foi revisado e corrigido conforme as sugestões de melhoria baseadas no padrão PEP8. Você pode baixar o arquivo corrigido através do link abaixo:
+
+[Download do arquivo corrigido](sandbox:/mnt/data/corrected_data_analytics.py)

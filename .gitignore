@@ -1,0 +1,15 @@
+# Ignora TODOS os arquivos .env em QUALQUER pasta
+.env
+*.env
+
+# Ignora pastas de ambiente virtual
+venv/
+curso_code_interpreter/
+curso_3_openai/
+
+# Ignora arquivos compilados do Python
+__pycache__/
+*.pyc
+
+# Ignora arquivos de configuração do VSCode
+.vscode/

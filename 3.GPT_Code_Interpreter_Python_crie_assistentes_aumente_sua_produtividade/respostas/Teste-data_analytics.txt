@@ -1,0 +1,29 @@
+### Relatório de Testes para o Método `getStreamerStats`
+
+1. **Teste de Sucesso (`test_getStreamerStats_success`)**
+   - **Objetivo:** Verificar o comportamento correto do método quando um `streamer` válido é fornecido.
+   - **Entrada:** `streamer` com nome "Streamer1".
+   - **Aspectos Verificados:**
+     - Média de espectadores é calculada corretamente.
+     - Tempo total de visualização é somado corretamente.
+     - Tempo de transmissão é somado corretamente.
+   - **Assertivas:**
+     - Média de `average_viewers` deve ser 125.
+     - Soma de `total_watch_time` deve ser 2500.
+     - Soma de `stream_time` deve ser 25.
+
+2. **Teste de Falha (`test_getStreamerStats_failure`)**
+   - **Objetivo:** Verificar o comportamento correto do método quando um `streamer` inválido é fornecido.
+   - **Entrada:** `streamer` como string vazia.
+   - **Aspectos Verificados:**
+     - Estatísticas retornadas são zeradas.
+     - Mensagem "Nome do streamer inválido" é impressa.
+   - **Assertivas:**
+     - `average_viewers` deve ser 0.
+     - `total_watch_time` deve ser 0.
+     - `stream_time` deve ser 0.
+     - Captura de saída imprime a mensagem de erro correta.
+
+Você pode baixar o arquivo de teste criado clicando no link abaixo:
+
+[test_data_analytics.py](sandbox:/mnt/data/test_data_analytics.py)
